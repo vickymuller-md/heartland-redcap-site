@@ -12,7 +12,7 @@ export function Coverage() {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-16 md:grid-cols-2 md:gap-14 md:py-24">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-signal-deep">
-            Toolkit v3.5.0-rc.1 · Pending clinical review
+            Toolkit v3.5.0-rc.1 · Synthetic handoff exercise
           </p>
           <h2 id="coverage-heading" className="mt-4 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.1] tracking-tight">
             Who covers the <span className="font-display font-normal italic text-signal-deep">next step?</span>

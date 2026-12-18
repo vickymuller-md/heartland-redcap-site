@@ -36,7 +36,7 @@ const mono = Sora({
 export const metadata: Metadata = {
   title: "HEARTLAND REDCap | Research template and synthetic site rehearsal",
   description:
-    "Review five forms and 75 fields, inspect unresolved import questions and rehearse a rural handoff separately using synthetic data. Pending clinical review.",
+    "Review five forms and 75 fields, inspect unresolved import questions and rehearse a rural handoff separately using synthetic data.",
   metadataBase: new URL("https://redcap.heartlandprotocol.org"),
   openGraph: {
     title: "HEARTLAND REDCap Instrument Template",

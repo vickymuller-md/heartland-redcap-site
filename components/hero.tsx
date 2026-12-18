@@ -47,7 +47,7 @@ export function Hero() {
             </div>
 
             <p className="mt-7 max-w-md text-sm leading-relaxed text-cool/80">
-              Clinical review and target-instance import checks are pending.
+              Import checks are still required on the target instance.
               Keep all exercises outside production and patient care.
             </p>
           </div>

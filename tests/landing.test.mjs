@@ -16,7 +16,7 @@ test("internal links resolve and source links point to the research instrument",
   }
   assert.match(page, /heartland-redcap-template\/blob\/main\/CITATION.cff/);
   assert.doesNotMatch(sources, /heartland-redcap-site\/releases|ready.to.import|<pending>|v1\.0\.0|validates cleanly|exactly|80% power/i);
-  for (const phrase of ["v1.0.2", "v3.4.1", "v3.5.0-rc.1", "Pending clinical review", "ESSI", "8–40", "7–35", "combination-product", "nonproduction", "implementation#resources", "guide#implementation-readiness"]) {
+  for (const phrase of ["v1.0.2", "v3.4.1", "v3.5.0-rc.1", "Synthetic handoff exercise", "ESSI", "8–40", "7–35", "combination-product", "nonproduction", "implementation#resources", "guide#implementation-readiness"]) {
     assert.ok(sources.includes(phrase), phrase);
   }
 });
