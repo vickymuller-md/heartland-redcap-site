@@ -1,76 +1,45 @@
 import Link from "next/link";
 
-const pillars = [
-  { value: "150", label: "participants (50 per tier)" },
-  { value: "12 mo", label: "follow-up window" },
-  { value: "STROBE", label: "reporting checklist" },
+const decisions = [
+  ["Pause", "Stop the affected activity for unsafe escalation or missing authorized coverage. Identify the owner, correct the gap and repeat the exercise."],
+  ["Adapt", "Review protected hours by role, missing observations and unresolved feedback. Three returns out of three cannot satisfy a hypothetical minimum of five referrals."],
+  ["Consider continuing", "Require agreed targets over two consecutive complete periods, documented handoffs and review by local teams and participants. Any extension up to 12 months total needs authorization."],
 ];
 
 export function ValidationStudy() {
   return (
-    <section className="bg-terminal-deep">
-      <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-stone">
-              Suggested validation study
-            </p>
-            <h2 className="mt-3 text-[clamp(2rem,3.4vw,2.8rem)] font-editorial font-semibold leading-[1.08] tracking-[-0.02em] text-cool">
-              A reference design you can{" "}
-              <span className="font-display italic font-normal text-alert">
-                hand to your IRB.
-              </span>
-            </h2>
-            <p className="mt-5 max-w-xl font-editorial text-[16px] leading-[1.65] text-cool/70">
-              A pre-written, STROBE-aligned observational protocol ships
-              alongside the instrument. Primary endpoint, statistical plan,
-              and inclusion criteria are ready to adapt — no blank page to
-              fight on a Sunday night.
-            </p>
-            <Link
-              href="https://github.com/vickymuller-md/heartland-redcap-template/blob/main/docs/validation_study_protocol.md"
-              className="mt-7 inline-flex items-center gap-2 rounded-full bg-cool px-6 py-3 font-editorial text-[14px] font-medium text-terminal transition-colors hover:bg-alert hover:text-cool"
-            >
-              Read the study protocol
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-
-          <div className="md:col-span-6">
-            <dl className="grid grid-cols-3 gap-4">
-              {pillars.map((p) => (
-                <div
-                  key={p.label}
-                  className="flex flex-col gap-2 rounded-xl border border-grid bg-panel p-5"
-                >
-                  <dt className="font-display text-[34px] leading-none text-cool">
-                    {p.value}
-                  </dt>
-                  <dd className="font-editorial text-[11.5px] uppercase tracking-[0.18em] text-stone">
-                    {p.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <ul className="mt-4 space-y-2 rounded-xl border border-grid bg-panel p-5 font-editorial text-[14px] leading-[1.6] text-cool/80">
-              <li className="flex gap-3">
-                <span className="text-signal">•</span>
-                Primary endpoint: all-cause mortality by HEARTLAND tier.
-              </li>
-              <li className="flex gap-3">
-                <span className="text-signal">•</span>
-                Secondary: HF hospitalizations, days alive and out of
-                hospital, GDMT optimization.
-              </li>
-              <li className="flex gap-3">
-                <span className="text-signal">•</span>
-                Exploratory: discrimination vs MAGGIC / GWTG-HF; Track A vs
-                Track B comparison.
-              </li>
-            </ul>
-          </div>
+    <section id="validation" className="bg-terminal-deep">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <p className="text-xs uppercase tracking-[0.15em] text-signal-deep">Study design · Proposal only</p>
+          <h2 className="mt-4 text-[clamp(2rem,3.4vw,2.8rem)] font-semibold leading-[1.08] tracking-tight">
+            What could a <span className="font-display font-normal italic text-signal-deep">day-90 review</span> show?
+          </h2>
+          <p className="mt-5 max-w-xl leading-relaxed text-cool/80">
+            A future feasibility study could combine workflow counts and interviews
+            at one or two rural sites with a regional partner. Define the minimum
+            observations, deadlines, oversight and escalation rules before activation.
+          </p>
+          <p className="mt-4 max-w-xl leading-relaxed text-cool/80">
+            The separate 12-month research concept would study outcomes.
+            Predictive validation needs a defined population, endpoint, time
+            horizon, event count and analysis plan. Neither study has run here.
+          </p>
+          <Link
+            href="https://github.com/vickymuller-md/heartland-redcap-template/blob/main/docs/validation_study_protocol.md"
+            className="mt-6 inline-block text-sm font-medium underline underline-offset-4"
+          >
+            Inspect the historical study concept
+          </Link>
         </div>
+        <dl className="divide-y divide-grid rounded-xl border border-grid bg-panel px-6">
+          {decisions.map(([name, detail]) => (
+            <div key={name} className="py-6">
+              <dt className="font-semibold">{name}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-cool/80">{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

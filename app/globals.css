@@ -41,3 +41,12 @@ body {
   background: rgba(255, 107, 85, 0.35);
   color: #0f2544;
 }
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 4px;
+}

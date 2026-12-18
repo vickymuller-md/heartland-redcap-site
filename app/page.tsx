@@ -1,5 +1,6 @@
 import { Masthead, Colophon } from "@heartland/ui";
 import { Hero } from "@/components/hero";
+import { Coverage } from "@/components/coverage";
 import { Metrics } from "@/components/metrics";
 import { FormsOverview } from "@/components/forms-overview";
 import { Quickstart } from "@/components/quickstart";
@@ -12,26 +13,17 @@ export default function Home() {
     <>
       <Masthead
         currentSite="redcap"
-        version="v3.3"
         navItems={[
           { label: "Forms", href: "#forms" },
-          { label: "Quickstart", href: "#quickstart" },
-          { label: "Validation", href: "#validation" },
+          { label: "Handoff", href: "#coverage" },
+          { label: "Study design", href: "#validation" },
         ]}
-        secondaryCta={{
-          label: "GitHub",
-          href: "https://github.com/vickymuller-md/heartland-redcap-site",
-          external: true,
-        }}
-        cta={{
-          label: "Download instrument",
-          href: "https://github.com/vickymuller-md/heartland-redcap-site/releases/latest",
-          external: true,
-        }}
+        cta={{ label: "Review", href: "#quickstart" }}
       />
       <main className="flex-1">
         <Hero />
         <Metrics />
+        <Coverage />
         <FormsOverview />
         <Quickstart />
         <Foundation />
@@ -40,19 +32,19 @@ export default function Home() {
       </main>
       <Colophon
         currentSite="redcap"
-        description="Pre-built REDCap data dictionary and XML instrument for the HEARTLAND Protocol v3.3. Five forms, 75 fields, weighted risk score (0-18), 12-month follow-up — zero development cost for rural hospitals and research institutions."
+        description="An educational implementation-support resource for synthetic research exercises. The REDCap instrument and the separate shift worksheet require review before any institutional use."
         extraBlocks={[
           {
             title: "Instrument",
             links: [
               {
-                label: "Download release",
-                href: "https://github.com/vickymuller-md/heartland-redcap-site/releases/latest",
+                label: "Template v1.0.2 citation",
+                href: "https://github.com/vickymuller-md/heartland-redcap-template/blob/main/CITATION.cff",
                 external: true,
               },
               {
-                label: "GitHub",
-                href: "https://github.com/vickymuller-md/heartland-redcap-site",
+                label: "Instrument repository",
+                href: "https://github.com/vickymuller-md/heartland-redcap-template",
                 external: true,
               },
               {

@@ -7,12 +7,12 @@ export function Citation() {
         <div className="rounded-2xl border border-grid bg-panel-hi/50 p-8 md:p-12">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-stone">
+              <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-cool/75">
                 If you use this
               </p>
               <h2 className="mt-3 text-[clamp(1.8rem,3vw,2.4rem)] font-editorial font-semibold leading-[1.1] tracking-[-0.02em] text-cool">
                 Please cite the template{" "}
-                <span className="font-display italic font-normal text-alert">
+                <span className="font-display italic font-normal text-signal-deep">
                   and the protocol.
                 </span>
               </h2>
@@ -21,20 +21,20 @@ export function Citation() {
                 <code className="rounded bg-panel px-1.5 py-0.5 font-mono-editorial text-[13px]">
                   CITATION.cff
                 </code>{" "}
-                at the repo root. Zenodo DOI for this release will be wired in
-                once the GitHub → Zenodo integration mints it.
+                in the template repository. Cite the archived version used.
+                The separate shift exercise has no independent release citation.
               </p>
             </div>
 
-            <div className="md:col-span-7">
+            <div className="min-w-0 md:col-span-7">
               <div className="rounded-xl border border-grid bg-panel">
                 <div className="flex items-center justify-between border-b border-grid px-5 py-3">
-                  <span className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-stone">
+                  <span className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-cool/75">
                     bibtex
                   </span>
                   <Link
                     href="https://github.com/vickymuller-md/heartland-redcap-template/blob/main/CITATION.cff"
-                    className="font-editorial text-[12px] text-cool/80 transition-colors hover:text-alert"
+                    className="font-editorial text-[12px] text-cool/80 transition-colors hover:text-signal-deep"
                   >
                     CITATION.cff ↗
                   </Link>
@@ -43,11 +43,10 @@ export function Citation() {
                   <code>{`@misc{ferreira_heartland_redcap_2026,
   author       = {Ferreira, Vicky Muller},
   title        = {{HEARTLAND Protocol REDCap
-                   Instrument Template, v1.0.0}},
+                   Instrument Template, v1.0.2}},
   year         = {2026},
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.<pending>},
-  url          = {https://redcap.heartlandprotocol.org}
+  version      = {1.0.2},
+  url          = {https://github.com/vickymuller-md/heartland-redcap-template}
 }`}</code>
                 </pre>
               </div>

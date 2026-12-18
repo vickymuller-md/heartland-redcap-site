@@ -34,15 +34,14 @@ const mono = Sora({
 });
 
 export const metadata: Metadata = {
-  title:
-    "HEARTLAND REDCap Instrument · Pre-built data collection for rural heart failure research",
+  title: "HEARTLAND REDCap | Research template and synthetic site rehearsal",
   description:
-    "A ready-to-import REDCap data dictionary and XML instrument for the HEARTLAND Protocol v3.3. Five forms, 75 fields, weighted risk score (0-18), 12-month follow-up — zero development cost for rural hospitals and research institutions.",
+    "Review five forms and 75 fields, inspect unresolved import questions and rehearse a rural handoff separately using synthetic data. Pending clinical review.",
   metadataBase: new URL("https://redcap.heartlandprotocol.org"),
   openGraph: {
     title: "HEARTLAND REDCap Instrument Template",
     description:
-      "Ready-to-import REDCap data dictionary for the HEARTLAND Protocol — built for rural US heart failure research.",
+      "Explore the research template and an eight-function shift exercise. Synthetic use only. Clinical and import reviews are pending.",
     url: "https://redcap.heartlandprotocol.org",
     siteName: "HEARTLAND Protocol",
     locale: "en_US",

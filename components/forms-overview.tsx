@@ -9,13 +9,13 @@ const forms = [
     n: "02",
     name: "Baseline",
     summary:
-      "The ten HEARTLAND risk variables and a weighted 0-18 score with automatic tier assignment (low / moderate / high).",
+      "Ten proposed weighted criteria. Inspect the 0–18 calculation and risk bands separately from site resources. Incomplete inputs require review.",
   },
   {
     n: "03",
     name: "GDMT Status",
     summary:
-      "RAS inhibitor, beta-blocker, MRA, and SGLT2i tracked with target doses, start dates, and the generic $4 bridge option.",
+      "Drug selections, dose fields, start dates and historical initiation labels. A facility profile cannot determine treatment.",
   },
   {
     n: "04",
@@ -27,30 +27,29 @@ const forms = [
     n: "05",
     name: "12-month outcomes",
     summary:
-      "Mortality, HF hospitalizations, HF ED visits, days alive and out of hospital, and GDMT optimization rate.",
+      "Vital status, hospitalizations, emergency visits, days alive out of hospital and a legacy medication class count.",
   },
 ];
 
 export function FormsOverview() {
   return (
-    <section className="relative bg-terminal">
+    <section id="forms" className="relative bg-terminal">
       <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-4">
-            <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-stone">
+            <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-cool/75">
               What&apos;s inside
             </p>
             <h2 className="mt-3 text-[clamp(2rem,3.4vw,2.8rem)] font-editorial font-semibold leading-[1.08] tracking-[-0.02em] text-cool">
               Five forms,{" "}
-              <span className="font-display italic font-normal text-alert">
-                one shared workflow.
+              <span className="font-display italic font-normal text-signal-deep">
+                75 research fields.
               </span>
             </h2>
             <p className="mt-5 max-w-md font-editorial text-[16px] leading-[1.65] text-cool/70">
-              Clinical definitions match the published Protocol v3.3 exactly.
-              Calculated fields, branching logic, and a 20-row synthetic
-              sample dataset are all included so your first import validates
-              cleanly.
+              The historical dictionary references the v3.3 framework. Research
+              records cannot verify operational coverage. The sample includes
+              20 synthetic identifiers and a partial set of follow-up records.
             </p>
           </div>
 
@@ -61,7 +60,7 @@ export function FormsOverview() {
                   key={f.name}
                   className="group grid grid-cols-12 items-start gap-4 py-6 transition-colors hover:bg-panel-hi/40"
                 >
-                  <span className="col-span-2 font-mono-editorial text-[12.5px] text-stone md:col-span-1">
+                  <span className="col-span-2 font-mono-editorial text-[12.5px] text-cool/75 md:col-span-1">
                     {f.n}
                   </span>
                   <div className="col-span-10 md:col-span-11">

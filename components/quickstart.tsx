@@ -3,66 +3,59 @@ import Link from "next/link";
 const steps = [
   {
     n: "01",
-    title: "Create an empty REDCap project",
-    body: "In your institutional REDCap, pick New Project → Research → name it (e.g. “HEARTLAND Validation — Site X”).",
+    title: "Resolve field definitions",
+    body: "The ESSI social support field has bounds of 8–40 and a note referring to 7–35. The combination-product target field also needs a review of dose units, components and frequency. Preserve the original labels and document decisions.",
   },
   {
     n: "02",
-    title: "Upload the data dictionary",
-    body: "Project Setup → Data Dictionary → Upload. Select heartland_data_dictionary.csv from the GitHub release.",
+    title: "Identify the exact files",
+    body: "Record file checksums, instance version and administrator-approved import path. The archived XML predates a converter fix. An XML document and an instrument ZIP have different purposes.",
   },
   {
     n: "03",
-    title: "Enable the repeating instrument",
-    body: "Project Setup → Enable optional modules → Repeatable instruments and events. Mark monthly_followup as repeating.",
+    title: "Test only with separate authorization",
+    body: "Use synthetic data in an isolated nonproduction project. Inspect all fields, precision, bounds, missing values, calculations, branching and repeating visits. Keep the import report and stop on discrepancies.",
   },
 ];
 
 export function Quickstart() {
   return (
-    <section className="relative bg-terminal-deep">
+    <section id="quickstart" className="relative bg-terminal-deep">
       <div className="mx-auto max-w-[1200px] px-6 py-20 md:py-28">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-stone">
-              Quickstart
+            <p className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-cool/75">
+              Import review
             </p>
             <h2 className="mt-3 text-[clamp(2rem,3.4vw,2.8rem)] font-editorial font-semibold leading-[1.08] tracking-[-0.02em] text-cool">
-              Three steps,{" "}
-              <span className="font-display italic font-normal text-alert">
-                fifteen minutes.
+              Before any{" "}
+              <span className="font-display italic font-normal text-signal-deep">
+                test upload
               </span>
             </h2>
             <p className="mt-5 max-w-md font-editorial text-[16px] leading-[1.65] text-cool/70">
-              REDCap 14.x or newer is recommended. A 13.x instance works with
-              minor caveats documented in the import guide.
+              Local tests check CSV conversion. Compatibility with a given REDCap
+              installation still needs an authorized import and export rehearsal.
             </p>
             <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
               <Link
                 href="https://github.com/vickymuller-md/heartland-redcap-template/blob/main/docs/import_guide.md"
-                className="inline-flex items-center gap-2 rounded-full border border-grid bg-panel px-5 py-3 font-editorial text-[14px] text-cool transition-colors hover:border-alert hover:text-alert"
+                className="inline-flex items-center gap-2 rounded-full border border-grid bg-panel px-5 py-3 font-editorial text-[14px] text-cool transition-colors hover:border-alert hover:text-signal-deep"
               >
-                Full import guide
+                Review test procedure
                 <span aria-hidden>↗</span>
-              </Link>
-              <Link
-                href="https://github.com/vickymuller-md/heartland-redcap-template/releases/latest"
-                className="inline-flex items-center gap-2 font-editorial text-[14px] text-cool/80 transition-colors hover:text-alert"
-              >
-                Latest release
-                <span aria-hidden>→</span>
               </Link>
             </div>
           </div>
 
-          <div className="md:col-span-7">
+          <div className="min-w-0 md:col-span-7">
             <ol className="space-y-4">
               {steps.map((step) => (
                 <li
                   key={step.n}
                   className="flex gap-5 rounded-xl border border-grid bg-panel px-6 py-5"
                 >
-                  <span className="font-display text-[32px] leading-none text-alert">
+                  <span className="font-display text-[32px] leading-none text-signal-deep">
                     {step.n}
                   </span>
                   <div>
@@ -80,20 +73,15 @@ export function Quickstart() {
             <div className="mt-6 rounded-xl border border-grid bg-cool text-terminal">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
                 <span className="font-mono-editorial text-[11px] uppercase tracking-[0.2em] text-terminal/70">
-                  Regenerate artifacts locally
+                  Inspect a local checkout
                 </span>
                 <span className="font-mono-editorial text-[10.5px] uppercase tracking-widest text-terminal/50">
                   bash
                 </span>
               </div>
               <pre className="overflow-x-auto px-5 py-4 font-mono-editorial text-[12.5px] leading-[1.7] text-terminal/90">
-                <code>{`# In the repo root
-python3 scripts/csv_to_xml.py \\
-  --input instruments/heartland_data_dictionary.csv \\
-  --output instruments/heartland_instrument.xml
-
-python3 scripts/generate_sample_data.py \\
-  --output examples/sample_data.csv`}</code>
+                <code>{`# Synthetic checks in the template repository
+python3 -B -m unittest discover -s tests -v`}</code>
               </pre>
             </div>
           </div>

@@ -32,3 +32,7 @@ This persistent SWHID identifies the repository snapshot captured on that date; 
 ## License
 
 MIT. Copy for this site © 2026 Vicky Muller Ferreira.
+
+## Review checks
+
+Run `npm test` for the content and synthetic coverage exercise and `npm run lint` for the application. The optional sibling checkout of `redcap-template` also checks the downloaded CSV byte for byte. Copy `examples/site-coverage-example.csv` from that repository when revising the exercise. Keep the discussion CSV outside all REDCap imports. Template v1.0.2, published toolkit v3.4.1 and the v3.5.0-rc.1 rehearsal have separate review histories.

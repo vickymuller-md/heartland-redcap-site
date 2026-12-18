@@ -3,7 +3,7 @@ const items = [
   { value: "5", label: "REDCap forms" },
   { value: "0–18", label: "weighted risk score" },
   { value: "3", label: "risk tiers" },
-  { value: "12×", label: "monthly follow-ups" },
+  { value: "12", label: "planned months" },
 ];
 
 export function Metrics() {
@@ -16,7 +16,7 @@ export function Metrics() {
               <dt className="font-display text-[40px] leading-none text-cool md:text-[48px]">
                 {item.value}
               </dt>
-              <dd className="font-editorial text-[12.5px] uppercase tracking-[0.18em] text-stone">
+              <dd className="font-editorial text-[12.5px] uppercase tracking-[0.18em] text-cool/75">
                 {item.label}
               </dd>
             </div>
